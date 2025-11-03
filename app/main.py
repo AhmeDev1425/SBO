@@ -13,5 +13,6 @@ def home():
 async def read_text(file: UploadFile = File(...)):
     image_bytes = await file.read()
     image = Image.open(io.BytesIO(image_bytes))
-    text = pytesseract.image_to_string(image, lang="eng+ara")  # English + Arabic
+    text = pytesseract.image_to_string(image, lang="eng+ara")  
     return {"text": text.strip()}
+69377
